@@ -95,3 +95,82 @@ return 0;
  5. Notice in the console the size report (if you checked **Print Size** in step 2.5), important to keep an eye on as microcontrollers fill up very fast if you start using lots of variables and strings!
  6. Upload to the board using AVRDude either with the button on the toolbar or in the menu **AVR -> Upload**
  7. OMG BLINKY LIGHT!
+
+### STEP 4 - Arduino Libraries
+Even though straigh AVR code is smaller, faster, and more useful long term the goal here is a soft transition. Arduino libraries are so darn useful! They abstract away a lot of the hardware specifics and there are a lot of projects out there using them. By importing them into eclipse and setting it up for AVR we can write pure Arduino code, pure AVR-C code and any hybrid in between.
+
+[The official tutorial here is pretty comprehensive, I will just add the specifics to what I learned. So I recommend opening this link in another tab/window!](http://playground.arduino.cc/Code/Eclipse#Arduino_core_library)
+
+1. Method 1 is definitely the fastest and Easiest way to get the libraries! just open up the Arduino IDE and compile any old example. key thing to remember:
+   * Don't close the IDE till you get the file! it will delete the temporary build directory.
+   * **MAKE SURE YOU SET THE BOARD** the compiled `core.a` file is Arduino specific, so this is very important.
+   * Organization is good: I created a `C:\lib\` directory to keep all my libraries in.
+     * Inside libs I have `ArduinoCore` and inside that a `include` directory for .h files and a `328P_16MHz` folder for my libcore file that I renamed `libArduinoCore.a`
+     * remember that the .a file is board specific so this organization lets me create a directory for each board type (Uno and Duemilanove use the 328P chip at 16MHz) making including the right one later easy.
+     * Microcontroller use A LOT of libraries. I have another folder parallel to `ArduinoCore` called `ArduinoLibs` for those. you *can* just mix them in with the arduino core and I have seen some online do that. but the arduino core gets updated often and I want to be able to update it without a ton of confusion from extra .h files and such. this also allows me to grab libraries through cloning their git repo which makes keeping *those* libs up to date easy too!
+2. Create a new project, just like before.
+3. Follow the instructions on setting up the project. Notice it is similar to the settings we did for the AVR hello world, except additional setting in **Optimization** and **Language Standard**, and linking in the directories for the Arduino libs.
+   * I **DID NOT** change the linker settings like it says, it said to try without the change first and I did. it works fine without for me.
+   * Make sure to add `-Wl,--gc-sections` to your **Other Arguments** in **AVR C/C++ Linker -> General** settings. This helps reduce code size by throwing out sections of libraries you aren't using. space is at a premium here!
+   * I did not create a symbol table. meh.
+   * Realize that we already made a program without all these settings! this is a lot of optimization and such that will make Arduino code work better, and at first just do it all but it is good to start thinking about what each setting is doing and why.
+
+4. Create main.cpp and enter the code below ([Arduino blink example](https://www.arduino.cc/en/Tutorial/Blink))
+```C++
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin 13 as an output.
+  pinMode(13, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(13, HIGH);   // turn the LED on (HIGH is the voltage level)
+  delay(1000);              // wait for a second
+  digitalWrite(13, LOW);    // turn the LED off by making the voltage LOW
+  delay(1000);              // wait for a second
+}
+```
+5. Compile and Upload! BLINKY!!!!
+6. Notice there is no main function! this is pure Arduino code, but now it is inside our nice IDE.
+7. FYI - Another painful learning moment but if you want to mix Arduino code with normal style C++/AVR make be aware that the Arduino preprocessor creates a file like this: 
+
+```C++
+void main() {
+   init();     // Initialzies arduino stuff
+   setup();    // your setup loop
+   while (1)   // forever!
+       loop(); // your loop!
+}
+```
+
+some but not all Arduino libraries require that `init()` call, and errors on a microcontroller are not fun! it just kinda sits there quietly and does nothing. The code below is an example of a hybrid Arduino/C++ program. I wanted to write in normal C++ style but use the Arduino libraries to blink my LED. notice the call to `init()` before anything else, and then what normally goes in `setup()` below it like a normal C++ program. specifically the `delay()` function crashes if there is no `init()` call.
+
+```C++
+#include "Arduino.h"
+
+int main() {
+  init();  //
+  pinMode(13, OUTPUT);
+
+  while(true){
+    digitalWrite(13, HIGH);   // turn the LED on (HIGH is the voltage level)
+    delay(1000);              // wait
+    digitalWrite(13, LOW);    // turn the LED off by making the voltage LOW
+    delay(500);               // wait
+  }
+  return 0;
+}
+```
+
+### STEP 5 - Template, other Libraries, etc
+I suggest using the blink as a template since as you now know there are more than a few command line parameters to set up and the Arduino libraries to link in. Unfortunately I do no think eclipse has a built-in way to create a default project setting. [Or you can just grab one from the tutorial](http://playground.arduino.cc/Code/Eclipse#EclipseTemplateProject)
+
+[The tutorial also talks about possible issues](http://playground.arduino.cc/Code/Eclipse#OtherIssues). several I already talked about. check it out or google your error. avrfreaks, stack exchange, and Arduino message boards are a lifesaver.
+
+[The tutorial talks about using extra libraries](http://playground.arduino.cc/Code/Eclipse#YourSecondArduinoProject). You will need this soon if you don't now. They just copy the files into the actual project where as I said before I keep everything in a centralized location. either way works.
+
+Someday you will probably want to upgrade to the [official IDE](http://www.atmel.com/microsite/atmel-studio/default.aspx). It is big and heavy, based on visual studio, and windows only. *BUT* it is the only place you will get a decent debugger for the AVR chips. Where you can step through code and see the actual bits on a chip flip on a simulated device on screen. If you end up struggling to understand registers this can be very helpful. Setting it up with Arduino libraries is very similar to what we did here (another good reason to keep the libraries centralized!) and detailed here: 
+[Part 1](http://www.jayconsystems.com/tutorials/atmerpt1/)
+[Part 2](http://www.jayconsystems.com/tutorials/atmerpt2/)
+[Part 3](http://www.jayconsystems.com/tutorials/atmerpt3/)
