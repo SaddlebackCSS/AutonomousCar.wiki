@@ -3,5 +3,5 @@
   * [Setting Up Eclipse](https://github.com/SaddlebackCSS/AutonomousCar/wiki/Setting-up-Eclipse-for-AVR-Arduino#step-2---setting-up-eclipse)
   * [AVR Style Hello World](https://github.com/SaddlebackCSS/AutonomousCar/wiki/Setting-up-Eclipse-for-AVR-Arduino#step-3---avr-hello-world)
   * [Arduino Libraries](https://github.com/SaddlebackCSS/AutonomousCar/wiki/Setting-up-Eclipse-for-AVR-Arduino#step-4---arduino-libraries)
-  * [Arduino Style Blinky]()
-  * [etc]()
+  * [Arduino Style Blinky](https://github.com/SaddlebackCSS/AutonomousCar/wiki/Setting-up-Eclipse-for-AVR-Arduino#step-5---arduino-style-blinky)
+  * [Template, Other Libs, Etc](https://github.com/SaddlebackCSS/AutonomousCar/wiki/Setting-up-Eclipse-for-AVR-Arduino#step-6---template-other-libraries-etc)
