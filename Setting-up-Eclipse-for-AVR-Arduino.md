@@ -165,7 +165,7 @@ int main() {
 }
 ```
 
-### STEP 5 - Template, other Libraries, etc
+### STEP 6 - Template, other Libraries, etc
 I suggest using the blink as a template since as you now know there are more than a few command line parameters to set up and the Arduino libraries to link in. Unfortunately I do no think eclipse has a built-in way to create a default project setting. [Or you can just grab one from the tutorial](http://playground.arduino.cc/Code/Eclipse#EclipseTemplateProject)
 
 [The tutorial also talks about possible issues](http://playground.arduino.cc/Code/Eclipse#OtherIssues). several I already talked about. check it out or google your error. avrfreaks, stack exchange, and Arduino message boards are a lifesaver.
