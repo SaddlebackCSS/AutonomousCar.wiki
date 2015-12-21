@@ -89,3 +89,9 @@ int main(void) {
 return 0;
 }
  ```
+ 3. Right-click on the project and goto **Index -> Rebuild**, to rebuild the index and have eclipse recognize the AVR specific code. Get used to this! seems like a common problem, especially later when you start importing Arduino libraries 
+ 3. Build It! Errors here are likely due to faulty toolchain or tools. I spent over an hour troubleshooting make errors only to find out that the msys in winAVR is outdated and stealing the dll from minGW like you should have done in step 1.2
+ 4. If your Arduino board is not plugged in AVRDude will throw an error, which looks like a compilation error in eclipse. Just FYI, one reason I personally don't check **AVRDude** in step 2.5 for auto-uploading
+ 5. Notice in the console the size report (if you checked **Print Size** in step 2.5), important to keep an eye on as microcontrollers fill up very fast if you start using lots of variables and strings!
+ 6. Upload to the board using AVRDude either with the button on the toolbar or in the menu **AVR -> Upload**
+ 7. OMG BLINKY LIGHT!
