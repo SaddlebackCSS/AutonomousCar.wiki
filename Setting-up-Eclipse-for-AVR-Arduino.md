@@ -108,6 +108,8 @@ Even though straigh AVR code is smaller, faster, and more useful long term the g
      * Inside libs I have `ArduinoCore` and inside that a `include` directory for .h files and a `328P_16MHz` folder for my libcore file that I renamed `libArduinoCore.a`
      * remember that the .a file is board specific so this organization lets me create a directory for each board type (Uno and Duemilanove use the 328P chip at 16MHz) making including the right one later easy.
      * Microcontroller use A LOT of libraries. I have another folder parallel to `ArduinoCore` called `ArduinoLibs` for those. you *can* just mix them in with the arduino core and I have seen some online do that. but the arduino core gets updated often and I want to be able to update it without a ton of confusion from extra .h files and such. this also allows me to grab libraries through cloning their git repo which makes keeping *those* libs up to date easy too!
+
+### STEP 5 - Arduino Style Blinky
 2. Create a new project, just like before.
 3. Follow the instructions on setting up the project. Notice it is similar to the settings we did for the AVR hello world, except additional setting in **Optimization** and **Language Standard**, and linking in the directories for the Arduino libs.
    * I **DID NOT** change the linker settings like it says, it said to try without the change first and I did. it works fine without for me.
