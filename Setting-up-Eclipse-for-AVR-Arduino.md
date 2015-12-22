@@ -172,7 +172,15 @@ I suggest using the blink as a template since as you now know there are more tha
 
 [The tutorial talks about using extra libraries](http://playground.arduino.cc/Code/Eclipse#YourSecondArduinoProject). You will need this soon if you don't now. They just copy the files into the actual project where as I said before I keep everything in a centralized location. either way works.
 
+### Serial Terminal in Eclipse
+In the Arduino IDE there is a built-in serial terminal. This can be very important since the easiest way to debug your programs is to print debug messages to the serial port and watch them in a terminal. You can use any terminal you want but sometimes it is nice to have the view IN eclipse. It is not hard to do, just make sure if you are on windows that you not only install the two eclipse plug-ins but *ALSO* grab the RXTS libraries and put them into your java JRE folders as described at the link below.
+
+[Good tutorial here, no need to re-write everything](https://github.com/theolind/mahm3lib/wiki/Integrating-a-serial-output-window-with-Eclipse)
+
+Also, Be warned that you are not able to upload to the board while a serial terminal is connected. This is one reason it is nice to have it in elipse. There are less keystrokes to start and stop it when uploading.
+
+### Atmel Studio
 Someday you will probably want to upgrade to the [official IDE](http://www.atmel.com/microsite/atmel-studio/default.aspx). It is big and heavy, based on visual studio, and windows only. *BUT* it is the only place you will get a decent debugger for the AVR chips. Where you can step through code and see the actual bits on a chip flip on a simulated device on screen. If you end up struggling to understand registers this can be very helpful. Setting it up with Arduino libraries is very similar to what we did here (another good reason to keep the libraries centralized!) and detailed here: 
-[Part 1](http://www.jayconsystems.com/tutorials/atmerpt1/)
-[Part 2](http://www.jayconsystems.com/tutorials/atmerpt2/)
-[Part 3](http://www.jayconsystems.com/tutorials/atmerpt3/)
+[Part 1 - Programming an arduino board in atmel studio](http://www.jayconsystems.com/tutorials/atmerpt1/)
+[Part 2 - Bringing the Arduino Core into atmel studio](http://www.jayconsystems.com/tutorials/atmerpt2/)
+[Part 3 - Using 3rd party libs in atmel studio](http://www.jayconsystems.com/tutorials/atmel/)
