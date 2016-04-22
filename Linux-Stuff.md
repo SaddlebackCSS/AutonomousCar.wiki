@@ -4,3 +4,8 @@ Compiled programs need permissions to run, especially if they are using PWM or o
 
     `sudo chown root <program name>`
     `sudo chmod 4755 <program name>`
+
+# Connecting the Beaglebone to Wifi  [Adafruit Reference](https://learn.adafruit.com/setting-up-wifi-with-beaglebone-black/configuration)
+  add AP to `/etc/network/interfaces`  
+  Bring up wifi with `ifup wlan0`  
+  Bring Down with    `ifdown wlan0`
